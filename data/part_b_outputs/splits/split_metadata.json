@@ -1,0 +1,8 @@
+{
+  "random_seed": 68,
+  "neg_pos_ratio": 3,
+  "split_ratios": "60/20/20",
+  "train_total": 287452,
+  "val_total": 95818,
+  "test_total": 95818
+}
