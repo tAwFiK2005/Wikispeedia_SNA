@@ -1,0 +1,18 @@
+{
+  "source": "Cytoscape Desktop 3.10 exports (NodeTableOutput.csv + ClusteredNodeTableOutput.csv) + wikispeedia_edges.tsv",
+  "node_count": 4604,
+  "edge_count": 119882,
+  "isolated_node_count": 12,
+  "wcc_count": 14,
+  "largest_wcc": 4589,
+  "scc_count": 531,
+  "largest_scc": 4051,
+  "glay_community_count": 22,
+  "glay_modularity_undirected_projection": 0.27205777901076483,
+  "files": {
+    "cytoscape_extracted_nodes": "data/part_b_handoff/cytoscape_extracted_nodes.csv",
+    "directed_edges": "data/part_b_handoff/directed_edges.csv",
+    "adjacency_matrix_directed": "data/part_b_handoff/adjacency_matrix_directed.npz"
+  },
+  "part_b_leakage_warning": "Cytoscape SNA metrics in cytoscape_extracted_nodes.csv were computed on all 119,882 edges. Split directed_edges.csv into train/test first and recompute network features on the training graph only for Part B link prediction."
+}

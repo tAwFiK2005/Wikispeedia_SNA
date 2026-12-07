@@ -1,0 +1,14 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Raw archives & Cytoscape backup files
+*.tar.gz
+*.bkp
+
+# Local OS / tooling caches
+.DS_Store
+Thumbs.db
+graphify-out/
+.graphify*
