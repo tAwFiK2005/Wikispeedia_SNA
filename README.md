@@ -11,10 +11,12 @@ Wikispeedia_SNA/
 ├── notebooks for Part A/       # Part A data preparation & post-Cytoscape analysis notebooks
 │   ├── PartA_01_Cytoscape_Data_Preparation.ipynb
 │   └── partA_after_Cytoscape.ipynb
-└── data/
-    ├── raw/                    # Raw Stanford SNAP Wikispeedia TSVs and distance matrix
-    ├── prepared/               # Clean TSVs, Cytoscape session (graph.cys), and Cytoscape table exports
-    └── part_b_handoff/         # Merged Cytoscape node features, directed edges, and sparse matrix for Part B
+├── data/
+│   ├── raw/                    # Raw Stanford SNAP Wikispeedia TSVs and distance matrix
+│   ├── prepared/               # Clean TSVs, Cytoscape session (graph.cys), and Cytoscape table exports
+│   └── part_b_handoff/         # Merged Cytoscape node features, directed edges, and manifest for Part B
+└── outputs/
+    └── part_a/                 # Full 4,604 x 4,604 dense directed adjacency matrix CSV
 ```
 
 ## Part A Verified Summary (Directed Hyperlink Network)
@@ -28,12 +30,11 @@ Wikispeedia_SNA/
   - Avg. Number of Neighbors: `46.280`
 - **Connectivity:** `14` Weakly Connected Components (largest WCC: `4,589` / `99.67%`), `531` Strongly Connected Components (largest SCC: `4,051` / `87.99%`)
 - **Community Detection (Cytoscape `clusterMaker2` GLay):** `22` communities, undirected modularity $Q = 0.2721$
-- **Matrix Representation:** `4,604 × 4,604` directed SciPy CSR sparse matrix (`99.4344%` sparsity) saved as `data/part_b_handoff/adjacency_matrix_directed.npz`
+- **Matrix Representation:** `4,604 × 4,604` full directed adjacency matrix (`99.4344%` sparsity) saved as `outputs/part_a/adjacency_matrix_full.csv`
 
 ## Next Stage: Part B (Link Prediction)
 
 Inputs are staged in `data/part_b_handoff/`:
 - `cytoscape_extracted_nodes.csv` (`4,604 × 24` merged NetworkAnalyzer + GLay attributes)
 - `directed_edges.csv` (`119,882 × 2` positive directed links)
-- `adjacency_matrix_directed.npz` (`4,604 × 4,604` CSR matrix aligned to `article_index`)
-- `handoff_manifest.json` (metadata and train/test anti-leakage reminder)
+- `handoff_manifest.json` (verified counts and output file index)
